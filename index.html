@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parisha Surya Prakash Yadav | AI Engineer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+
+  <style>
+    :root{
+      --bg:#0a0a14;
+      --primary:#00aaff;
+      --primary-glow: rgba(0,170,255,0.35);
+      --glass: rgba(22,27,34,0.6);
+      --glass-border: rgba(48,54,61,0.5);
+      --muted:#bfc9d2;
+      --card:#10101a;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Roboto",sans-serif;
+      background:var(--bg);
+      color:var(--muted);
+      cursor: none;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 2rem}
+    header{position:fixed;left:0;right:0;top:0;z-index:1100;background:rgba(10,10,20,0.5);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+    .nav-logo {
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+  font-family:"Poppins",sans-serif;
+  font-size: 1.8rem;   /* 🔥 change this value */
+}
+
+    .nav-logo span{color:var(--primary)}
+    .nav-links{display:flex;gap:1.6rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:500}
+    .nav-links a:hover{color:var(--primary)}
+
+    main{padding-top:88px}
+
+    /* Custom cursor */
+    .cursor{
+      width:18px;height:18px;border:2px solid var(--primary);
+      border-radius:50%;position:fixed;pointer-events:none;transform:translate(-50%,-50%) scale(1);
+      transition:transform .14s ease, background-color .14s ease;z-index:99999;
+    }
+    .cursor-grow{ transform:translate(-50%,-50%) scale(2.1); background:var(--primary-glow); }
+    .cursor-click{ transform:translate(-50%,-50%) scale(.65) !important; background:var(--primary); }
+
+    /* Hero */
+    #hero{min-height:84vh;display:flex;align-items:center;position:relative;overflow:hidden}
+    #particles-js{position:absolute;inset:0;z-index:0}
+    .hero-inner{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:center;z-index:1}
+    .profile-pic{
+      width:250px;height:250px;border-radius:40%;overflow:hidden;border:6px solid var(--primary);
+      box-shadow:0 10px 40px var(--primary-glow);
+    }
+    .profile-pic img{width:100%;height:100%;object-fit:cover}
+    .hero-content h1{font-family:"Poppins",sans-serif;font-size:3.6rem;color:#fff;line-height:1;margin-bottom:.5rem}
+    .hero-subtitle{color:var(--primary);font-size:1.15rem;margin:6px 0}
+    .hero-desc{max-width:720px;color:var(--muted);font-size:1.02rem;margin-bottom:1.2rem}
+
+    /* Social Buttons */
+    .hero-social{display:flex;gap:1rem;margin-top:.8rem}
+    .soc-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:46px;height:46px;border-radius:50%;
+      background:var(--card);border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);font-size:18px;text-decoration:none;
+      transition:all .3s ease;position:relative;
+    }
+    .soc-btn::before{
+      content:"";position:absolute;inset:0;border-radius:50%;
+      box-shadow:0 0 12px transparent;transition:.3s;
+    }
+    .soc-btn:hover{
+      transform:scale(1.2) rotate(10deg);
+      color:#fff;border-color:var(--primary);
+    }
+    .soc-btn:hover::before{
+      box-shadow:0 0 16px var(--primary), 0 0 32px var(--primary-glow);
+    }
+
+    /* Sections */
+    section{padding:5rem 0}
+    .section-title{font-family:"Poppins";font-size:2rem;color:#fff;text-align:center;margin-bottom:2rem}
+    .glass-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1.6rem;color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+    .skill-category h3{display:flex;align-items:center;gap:.6rem;color:var(--primary);font-size:1.15rem;margin-bottom:1rem}
+    .skills-list{display:flex;flex-wrap:wrap;gap:.8rem}
+    .skill-item{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.55rem 1rem;border-radius:24px;background:var(--card);
+      font-weight:600;color:var(--muted);transition:.25s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+    .skill-item img{width:18px;height:18px;object-fit:contain}
+    .skill-item:hover{
+      box-shadow:0 0 10px var(--primary),0 0 20px var(--primary-glow);
+      transform:translateY(-3px);
+      border-color:var(--primary);
+      color:#fff;
+    }
+
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+    .card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1.4rem}
+    .card h3{color:#fff;font-size:1.15rem;margin-bottom:.4rem}
+    .card .issuer{color:var(--primary);font-style:italic;margin-bottom:.6rem}
+    .card a{color:var(--primary);font-weight:600;text-decoration:none}
+    .card a:hover{text-decoration:underline}
+
+    footer{padding:2rem 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.05)}
+
+    @media(max-width:880px){
+      .hero-inner{grid-template-columns:1fr;gap:1.2rem;text-align:center}
+      .hero-content h1{font-size:2.4rem}
+      body{cursor:auto}
+      .cursor{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="magicCursor"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-inner container">
+      <a class="nav-logo" href="#">Parisha<span> Surya Prakash</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div id="particles-js"></div>
+    <div class="container hero-inner">
+      <div class="profile-pic"><img src="profile pic.png" alt="Profile Picture"/></div>
+      <div class="hero-content" data-aos="fade-left">
+        <h1>Parisha Surya Prakash Yadav</h1>
+        <div class="hero-subtitle"><span id="typed-text"></span></div>
+        <div class="hero-desc">
+          AI Engineer with hands-on experience in building automated solutions that drive efficiency and solve critical business problems.
+        </div>
+        <div class="hero-social">
+          <a class="soc-btn" href="https://www.linkedin.com/in/parisha-surya-prakash-yadav-10832pspy/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a class="soc-btn" href="https://github.com/SuryaPrakash10832" target="_blank"><i class="fab fa-github"></i></a>
+          <a class="soc-btn" href="mailto:suryaprakashyadavparisha@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="glass-card">
+        Aspiring AI developer with a strong foundation in Python and a passion for building intelligent systems that
+address real-world challenges.My skills include AI tools, prompt engineering, and machine learning, strengthened
+by certifications in AI Tools Skill Up and Prompt Engineering Applications. I bring curiosity, adaptability, and
+creativity to problem-solving, with a commitment to continuous learning and contributing to impactful AI-driven
+solutions.
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">Tech <span>Stack</span></h2>
+      <div class="skills-grid">
+        <!-- Languages -->
+        <div class="skill-category glass-card">
+          <h3>Languages</h3>
+          <div class="skills-list">
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"/> Python</span>
+                       <span class="skill-item"><i class="fas fa-database"></i> SQL</span>
+            <span class="skill-item"><i class="fas fa-code"></i> HTML & CSS</span>
+          </div>
+        </div>
+        <!-- Libraries -->
+        <div class="skill-category glass-card">
+          <h3>Libraries & Frameworks</h3>
+          <div class="skills-list">
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"/> TensorFlow</span>
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"/> NumPy</span>
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg"/> Pandas</span>
+            <span class="skill-item"><i class="fas fa-brain"></i> Scikit-learn</span>
+            <span class="skill-item"><i class="fas fa-camera"></i> OpenCV</span>
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"/> Spring Boot</span>
+          </div>
+        </div>
+        <!-- Tools -->
+        <div class="skill-category glass-card">
+          <h3>Developer Tools</h3>
+          <div class="skills-list">
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/> Git</span>
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"/> GitHub</span>
+            <span class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"/> VS Code</span>
+            <span class="skill-item"><i class="fas fa-terminal"></i> Jupyter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">Virtual Work <span>Experience</span></h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>JPMorgan Chase - Midas Core Job Simulation</h3>
+          <p class="issuer">Backend Development</p>
+          <p>Built event-driven transaction processing system using Spring Boot & Kafka.</p>
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_5qCsADyQN2oMj5cTk_1753281902278_completion_certificate.pdf" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <h3>TATA - GenAI Data Analytics Job Simulation</h3>
+          <p class="issuer">Data Analytics & Strategy</p>
+          <p>Performed predictive modeling & AI-driven risk profiling with GenAI tools.</p>
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_5qCsADyQN2oMj5cTk_1753376566892_completion_certificate.pdf" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <h3>BCG X - GenAI Job Simulation</h3>
+          <p class="issuer">Forage</p>
+          <p>Worked on AI chatbot and data extraction workflows with generative AI.</p>
+          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_5qCsADyQN2oMj5cTk_1753281902278_completion_certificate.pdf" target="_blank">View Certificate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title"><span>Certifications</span></h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Prompt Engineering Applications</h3>
+          <p class="issuer">Simplilearn</p>
+          <a href="https://certificates.simplicdn.net/share/8699720_90669581753709575894.pdf" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <h3>AI Tools Skill Up</h3>
+          <p class="issuer">GeeksforGeeks</p>
+          <a href="https://media.geeksforgeeks.org/courses/certificates/b406f31421f9d66b2f771537336f9b35.pdf" target="_blank">View Certificate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">My <span>Projects</span></h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Supermarket Billing System</h3>
+          <p>Developed a billing system using a webcam + CNN to recognize items in real-time.</p>
+        </div>
+        <div class="card">
+          <h3>Emotion-Based Music Recommender</h3>
+          <p>Built a system to detect emotions via facial expressions & suggest songs (88% accuracy).</p>
+        </div>
+        <div class="card">
+          <h3>Medical Appointment Booking Chatbot</h3>
+          <p>Healthcare chatbot for booking doctor appointments in real-time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title"><span>Education</span></h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>B.Tech in Computer Science Engineering</h3>
+          <p class="issuer">Malla Reddy Institute of Technology</p>
+          <p>2022 - Present | CGPA: 7.26</p>
+        </div>
+        <div class="card">
+          <h3>Intermediate (MPC)</h3>
+          <p class="issuer">Kendriya Vidyalaya No.2 AFA Dundigal</p>
+          <p>2021 - 2022 | 64.14%</p>
+        </div>
+        <div class="card">
+          <h3>Secondary School (10th)</h3>
+          <p class="issuer">Kendriya Vidyalaya No.1 AFA Dundigal</p>
+          <p>2019 - 2020 | 67%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="glass-card" style="text-align:center">
+        <p>Open to internships, collaborations, and entry-level roles in AI/ML and software engineering.</p>
+        <a href="mailto:suryaprakashyadavparisha@gmail.com" class="soc-btn" style="margin-top:1rem"><i class="fas fa-paper-plane"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container">&copy; 2025 Parisha Surya Prakash Yadav</div></footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:900, once:true});
+    particlesJS("particles-js",{particles:{number:{value:60},color:{value:"#00aaff"},size:{value:3,random:true},line_linked:{enable:true,distance:150,color:"#00aaff",opacity:.2}},interactivity:{events:{onhover:{enable:true,mode:"repulse"}}}});
+    new Typed('#typed-text',{strings:['AI Developer','Data Analyst','ML Engineer','AI Tools Specialist'],typeSpeed:50,backSpeed:25,loop:true});
+    const cursor=document.getElementById('magicCursor');
+    document.addEventListener('mousemove',e=>{cursor.style.left=e.pageX+'px';cursor.style.top=e.pageY+'px';});
+    document.querySelectorAll('a,button,.soc-btn').forEach(el=>{
+      el.addEventListener('mouseenter',()=>cursor.classList.add('cursor-grow'));
+      el.addEventListener('mouseleave',()=>cursor.classList.remove('cursor-grow'));
+    });
+    document.addEventListener('mousedown',()=>cursor.classList.add('cursor-click'));
+    document.addEventListener('mouseup',()=>cursor.classList.remove('cursor-click'));
+  </script>
+</body>
+</html>
